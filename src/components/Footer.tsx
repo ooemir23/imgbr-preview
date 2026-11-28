@@ -91,7 +91,7 @@ export const Footer: React.FC<FooterProps> = ({
               <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9EB2FF]">
                 {content.footer.navigationTitle}
               </div>
-              <ul className="mt-3 space-y-2">
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 md:block md:space-y-2">
                 {links.map((link) => (
                   <li key={link.href}>
                     <a
