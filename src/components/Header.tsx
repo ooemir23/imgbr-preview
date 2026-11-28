@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, ChevronDown, Globe, Menu, Moon, Send, Sun, X } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, Globe, Menu, Moon, Sun, X } from 'lucide-react';
 import { ThemeMode } from '../App';
 import { Language, SiteContent, SUPPORTED_LANGUAGES } from '../data/content';
 import { BrandMark } from './BrandMark';
 import { EASE_OUT_EXPO, ScrollProgressBar } from './MotionPrimitives';
+import { TelegramIcon } from './TelegramIcon';
 
 interface HeaderProps {
   language: Language;
@@ -36,7 +37,6 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'process', label: content.nav.process },
     { id: 'about', label: content.nav.about },
     { id: 'contacts', label: content.nav.contact },
-    { id: 'testimonials', label: content.nav.testimonials },
   ];
 
   useEffect(() => {
@@ -239,9 +239,9 @@ export const Header: React.FC<HeaderProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Telegram ${content.brand.telegramHandle}`}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-slate-200 dark:border-white/15 bg-white dark:bg-[#10192D] text-[#0A1329] dark:text-slate-200 hover:border-[#2B46B0]/40 dark:hover:border-[#6D8BFF]/50 hover:text-[#2B46B0] dark:hover:text-[#9EB2FF] hover:bg-[#EEF2FF]/60 dark:hover:bg-[#18243E] transition-colors"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-slate-200 dark:border-white/15 bg-white dark:bg-[#10192D] text-[#229ED9] hover:border-[#229ED9]/50 hover:bg-[#229ED9]/10 transition-colors"
             >
-              <Send className="w-4 h-4" />
+              <TelegramIcon className="w-5 h-5" />
             </motion.a>
 
             <motion.button
@@ -339,7 +339,7 @@ export const Header: React.FC<HeaderProps> = ({
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-full text-sm font-medium border border-slate-200 dark:border-white/12 bg-[#F6F8FC] dark:bg-[#10192D] text-[#0A1329] dark:text-slate-100 hover:border-[#2B46B0] transition-colors"
                 >
-                  <Send className="w-4 h-4 text-[#2B46B0] dark:text-[#9EB2FF]" />
+                  <TelegramIcon className="w-4 h-4 text-[#229ED9]" />
                   <span>{content.brand.telegramHandle}</span>
                 </a>
               </div>

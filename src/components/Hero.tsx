@@ -1,8 +1,9 @@
 import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Mail, Plane, Send } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import { SiteContent } from '../data/content';
 import { EASE_OUT_EXPO } from './MotionPrimitives';
+import { TelegramIcon } from './TelegramIcon';
 
 interface HeroProps {
   content: SiteContent;
@@ -22,7 +23,7 @@ export const Hero: React.FC<HeroProps> = ({
     target: heroRef,
     offset: ['start start', 'end start'],
   });
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, 48]);
+  const imageY = useTransform(scrollYProgress, [0, 1], [0, 32]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,7 +41,7 @@ export const Hero: React.FC<HeroProps> = ({
       ref={heroRef}
       className="relative overflow-hidden bg-gradient-to-b from-[#F4F7FD] via-white to-white dark:from-[#0C152B] dark:via-[#060B17] dark:to-[#060B17] border-b border-slate-200/80 dark:border-white/10"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-8 sm:pt-8 sm:pb-10 lg:pt-9 lg:pb-11">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-8 sm:pt-8 sm:pb-10 lg:pt-9 lg:pb-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-9 items-center">
           <div className="lg:col-span-7">
             <motion.div
@@ -128,7 +129,7 @@ export const Hero: React.FC<HeroProps> = ({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 hover:text-[#2B46B0] dark:hover:text-[#9EB2FF] transition-colors"
               >
-                <Send className="w-4 h-4 text-[#2B46B0] dark:text-[#7A95FF]" />
+                <TelegramIcon className="w-4 h-4 text-[#229ED9]" />
                 <span>Telegram {content.brand.telegramHandle}</span>
               </a>
             </motion.div>
@@ -136,53 +137,32 @@ export const Hero: React.FC<HeroProps> = ({
 
           <div className="lg:col-span-5">
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 20 }}
+              initial={{ opacity: 0, scale: 0.96, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.14, ease: EASE_OUT_EXPO }}
-              className="relative"
+              className="w-full max-w-[380px] lg:ml-auto mx-auto space-y-3"
             >
-              <div className="relative rounded-[24px] overflow-hidden border border-slate-200/80 dark:border-white/12 shadow-2xl shadow-[#0A1329]/10 dark:shadow-black/50 bg-[#EEF4FE] dark:bg-[#10192D] aspect-[4/4.3] lg:max-h-[450px]">
+              <div className="relative rounded-[22px] overflow-hidden border border-slate-200/80 dark:border-white/12 shadow-xl shadow-[#0A1329]/10 dark:shadow-black/50 bg-[#EEF4FE] dark:bg-[#10192D] aspect-[4/4.2] lg:max-h-[370px]">
                 <motion.img
                   style={{ y: imageY }}
                   src={`${import.meta.env.BASE_URL}images/uk-visa-hero.jpg`}
                   alt={content.hero.imageAlt}
                   className="w-full h-[106%] -mt-[3%] object-cover object-center"
                 />
-                <div
-                  className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0A1329]/20 via-transparent to-transparent pointer-events-none"
-                  aria-hidden="true"
-                />
-
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.45, duration: 0.45, ease: EASE_OUT_EXPO }}
-                  className="absolute top-4 left-4 right-4 sm:right-auto inline-flex items-center gap-2 rounded-full bg-white/92 dark:bg-[#0B1222]/88 backdrop-blur-md border border-white/60 dark:border-white/12 px-3.5 py-2 shadow-lg shadow-slate-900/10 dark:shadow-black/40"
-                >
-                  <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#2B46B0] dark:bg-[#3B5BDB] text-white shrink-0">
-                    <Plane className="w-3.5 h-3.5" />
-                  </span>
-                  <span className="text-[11.5px] font-semibold tracking-wide text-[#0A1329] dark:text-slate-100 truncate">
-                    {content.hero.scopeBar.join(' · ')}
-                  </span>
-                </motion.div>
-
-                <motion.a
-                  href="#services"
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.55, duration: 0.45, ease: EASE_OUT_EXPO }}
-                  whileHover={{ y: -2 }}
-                  className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/94 dark:bg-[#0B1222]/90 backdrop-blur-md border border-white/70 dark:border-white/12 px-4 py-3.5 shadow-xl shadow-slate-900/12 dark:shadow-black/50 flex items-center justify-between gap-3 group"
-                >
-                  <span className="text-[13.5px] font-semibold text-[#0A1329] dark:text-white">
-                    {content.hero.exploreRoutesCta}
-                  </span>
-                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#EEF2FF] dark:bg-[#3B5BDB]/30 text-[#2B46B0] dark:text-[#9EB2FF] group-hover:bg-[#2B46B0] dark:group-hover:bg-[#3B5BDB] group-hover:text-white transition-colors shrink-0">
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </motion.a>
               </div>
+
+              <motion.a
+                href="#services"
+                whileHover={{ y: -2 }}
+                className="w-full rounded-2xl bg-white dark:bg-[#10192D] border border-slate-200/85 dark:border-white/12 px-4 py-3 shadow-sm hover:shadow-md hover:border-[#2B46B0]/40 dark:hover:border-[#6D8BFF]/40 flex items-center justify-between gap-3 transition-all group"
+              >
+                <span className="text-[13.5px] font-semibold text-[#0A1329] dark:text-white">
+                  {content.hero.exploreRoutesCta}
+                </span>
+                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#EEF2FF] dark:bg-[#3B5BDB]/30 text-[#2B46B0] dark:text-[#9EB2FF] group-hover:bg-[#2B46B0] dark:group-hover:bg-[#3B5BDB] group-hover:text-white transition-colors shrink-0">
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </motion.a>
             </motion.div>
           </div>
         </div>

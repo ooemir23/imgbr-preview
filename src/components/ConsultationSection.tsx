@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, CheckCircle2, Copy, Mail, Send } from 'lucide-react';
+import { ArrowRight, Check, CheckCircle2, Copy, Mail } from 'lucide-react';
 import { CountryDialCode } from '../data/countries';
 import { Language, SiteContent, SUPPORTED_LANGUAGES } from '../data/content';
 import { FadeUp } from './MotionPrimitives';
 import { PhoneInput } from './PhoneInput';
+import { TelegramIcon } from './TelegramIcon';
 
 interface ConsultationSectionProps {
   language: Language;
@@ -117,7 +118,7 @@ export const ConsultationSection: React.FC<ConsultationSectionProps> = ({ langua
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/18 bg-white/8 text-[13.5px] font-medium text-white hover:bg-white/15 transition-colors"
                     >
-                      <Send className="w-3.5 h-3.5 text-[#9EB2FF]" />
+                      <TelegramIcon className="w-4 h-4 text-[#229ED9]" />
                       <span>
                         {content.consultationSection.telegramCta} ({content.brand.telegramHandle})
                       </span>

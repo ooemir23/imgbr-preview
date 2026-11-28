@@ -5,12 +5,10 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { AboutAndProcess } from './components/AboutAndProcess';
 import { ServicesExplorer } from './components/ServicesExplorer';
-import { Testimonials } from './components/Testimonials';
 import { ConsultationSection } from './components/ConsultationSection';
 import { HomeOfficeFeed } from './components/HomeOfficeFeed';
 import { Footer } from './components/Footer';
 import { ConsultationModal } from './components/ConsultationModal';
-import { ReviewModal } from './components/ReviewModal';
 import { LegalDocType, LegalModal } from './components/LegalModal';
 
 export type ThemeMode = 'light' | 'dark';
@@ -40,8 +38,6 @@ export function App() {
   const [consultationOpen, setConsultationOpen] = useState(false);
   const [modalEmail, setModalEmail] = useState('');
   const [modalService, setModalService] = useState('');
-  const [reviewOpen, setReviewOpen] = useState(false);
-  const [reviewNotice, setReviewNotice] = useState(false);
   const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
 
   const content = SITE_CONTENT[language];
@@ -64,7 +60,7 @@ export function App() {
   }, [language, content.meta.title]);
 
   useEffect(() => {
-    const sectionIds = ['services', 'process', 'about', 'contacts', 'testimonials'];
+    const sectionIds = ['services', 'process', 'about', 'contacts'];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -119,11 +115,6 @@ export function App() {
           />
           <AboutAndProcess content={content} />
           <ConsultationSection language={language} content={content} />
-          <Testimonials
-            content={content}
-            submittedNotice={reviewNotice}
-            onOpenReviewModal={() => setReviewOpen(true)}
-          />
           <HomeOfficeFeed language={language} content={content} />
         </main>
 
@@ -143,13 +134,6 @@ export function App() {
           initialEmail={modalEmail}
           initialService={modalService}
           onClose={() => setConsultationOpen(false)}
-        />
-
-        <ReviewModal
-          open={reviewOpen}
-          content={content}
-          onClose={() => setReviewOpen(false)}
-          onSubmitted={() => setReviewNotice(true)}
         />
 
         <LegalModal docType={legalDoc} content={content} onClose={() => setLegalDoc(null)} />

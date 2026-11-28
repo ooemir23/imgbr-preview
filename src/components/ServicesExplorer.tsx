@@ -101,11 +101,11 @@ export const ServicesExplorer: React.FC<ServicesExplorerProps> = ({ content, onS
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-12">
         <FadeUp className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-5 border-b border-slate-200/80 dark:border-white/10">
-          <div className="max-w-2xl">
+          <div className="min-w-0">
             <span className="inline-flex items-center rounded-full bg-[#EEF2FF] dark:bg-[#2B46B0]/25 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2B46B0] dark:text-[#9EB2FF] mb-2.5">
               {content.services.eyebrow}
             </span>
-            <h2 className="font-display text-[28px] sm:text-[34px] font-bold leading-[1.12] tracking-[-0.025em] text-[#0A1329] dark:text-white">
+            <h2 className="font-display text-[24px] sm:text-[28px] lg:text-[23px] xl:text-[27px] font-bold leading-[1.15] tracking-[-0.025em] text-[#0A1329] dark:text-white lg:whitespace-nowrap">
               {content.services.title}
             </h2>
             <p className="mt-2 text-[14.5px] leading-[1.6] text-slate-600 dark:text-slate-300">
@@ -114,7 +114,7 @@ export const ServicesExplorer: React.FC<ServicesExplorerProps> = ({ content, onS
           </div>
 
           <div
-            className="inline-flex flex-wrap rounded-full border border-slate-200 dark:border-white/12 bg-[#F6F8FC] dark:bg-[#10192D] p-1 self-start lg:self-auto"
+            className="inline-flex flex-wrap rounded-full border border-slate-200 dark:border-white/12 bg-[#F6F8FC] dark:bg-[#10192D] p-1 self-start lg:self-auto shrink-0"
             role="tablist"
             aria-label={content.services.eyebrow}
           >

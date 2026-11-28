@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUp, Mail, Moon, Send, Sun } from 'lucide-react';
+import { ArrowUp, Mail, Moon, Sun } from 'lucide-react';
 import { ThemeMode } from '../App';
 import { Language, SiteContent, SUPPORTED_LANGUAGES } from '../data/content';
 import { BrandMark } from './BrandMark';
 import { LegalDocType } from './LegalModal';
+import { TelegramIcon } from './TelegramIcon';
 
 interface FooterProps {
   language: Language;
@@ -38,7 +39,6 @@ export const Footer: React.FC<FooterProps> = ({
     { href: '#process', label: content.nav.process },
     { href: '#about', label: content.nav.about },
     { href: '#contacts', label: content.nav.contact },
-    { href: '#testimonials', label: content.nav.testimonials },
   ];
 
   const themeLabel = theme === 'dark' ? content.nav.switchToLight : content.nav.switchToDark;
@@ -126,7 +126,7 @@ export const Footer: React.FC<FooterProps> = ({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-[13.5px] text-slate-200 hover:text-white transition-colors"
                   >
-                    <Send className="w-4 h-4 text-[#9EB2FF]" />
+                    <TelegramIcon className="w-4 h-4 text-[#229ED9]" />
                     <span>Telegram {content.brand.telegramHandle}</span>
                   </a>
                 </li>
