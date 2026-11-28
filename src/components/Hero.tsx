@@ -141,15 +141,15 @@ export const Hero: React.FC<HeroProps> = ({
               transition={{ duration: 0.65, delay: 0.14, ease: EASE_OUT_EXPO }}
               className="relative"
             >
-              <div className="relative rounded-[24px] overflow-hidden border border-slate-200/80 dark:border-white/12 shadow-2xl shadow-[#0A1329]/10 dark:shadow-black/50 bg-[#F6F8FC] dark:bg-[#10192D] aspect-[4/4.3] lg:max-h-[450px]">
+              <div className="relative rounded-[24px] overflow-hidden border border-slate-200/80 dark:border-white/12 shadow-2xl shadow-[#0A1329]/10 dark:shadow-black/50 bg-[#EEF4FE] dark:bg-[#10192D] aspect-[4/4.3] lg:max-h-[450px]">
                 <motion.img
                   style={{ y: imageY }}
-                  src={`${import.meta.env.BASE_URL}images/london-hero.jpg`}
+                  src={`${import.meta.env.BASE_URL}images/uk-visa-hero.jpg`}
                   alt={content.hero.imageAlt}
-                  className="w-full h-[108%] -mt-[4%] object-cover object-center"
+                  className="w-full h-[106%] -mt-[3%] object-cover object-center"
                 />
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#0A1329]/45 via-transparent to-transparent pointer-events-none"
+                  className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0A1329]/20 via-transparent to-transparent pointer-events-none"
                   aria-hidden="true"
                 />
 

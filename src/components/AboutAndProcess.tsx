@@ -1,21 +1,15 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
 import { SiteContent } from '../data/content';
 import { EASE_OUT_EXPO, FadeUp, StaggerContainer, StaggerItem } from './MotionPrimitives';
+import { UkRelocationIllustration } from './UkRelocationIllustration';
 
 interface AboutAndProcessProps {
   content: SiteContent;
 }
 
 export const AboutAndProcess: React.FC<AboutAndProcessProps> = ({ content }) => {
-  const aboutRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: aboutRef,
-    offset: ['start end', 'end start'],
-  });
-  const officeY = useTransform(scrollYProgress, [0, 1], [-20, 24]);
-
   return (
     <>
       <section
@@ -72,21 +66,13 @@ export const AboutAndProcess: React.FC<AboutAndProcessProps> = ({ content }) => 
 
       <section
         id="about"
-        ref={aboutRef}
         className="border-b border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#060B17] overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <FadeUp className="lg:col-span-6 order-2 lg:order-1">
               <div className="relative rounded-[24px] overflow-hidden border border-slate-200/80 dark:border-white/12 shadow-xl shadow-[#0A1329]/8 dark:shadow-black/50 bg-[#F6F8FC] dark:bg-[#10192D]">
-                <div className="aspect-[4/3] lg:max-h-[380px] overflow-hidden">
-                  <motion.img
-                    style={{ y: officeY }}
-                    src={`${import.meta.env.BASE_URL}images/london-office.jpg`}
-                    alt={content.about.imageAlt}
-                    className="w-full h-[112%] -mt-[6%] object-cover object-center"
-                  />
-                </div>
+                <UkRelocationIllustration alt={content.about.imageAlt} />
                 <div className="bg-white/95 dark:bg-[#10192D]/95 backdrop-blur-md border-t border-slate-200/80 dark:border-white/10 px-4 py-3">
                   <p className="text-[12.5px] font-medium text-slate-600 dark:text-slate-300">
                     {content.about.caption}
