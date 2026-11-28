@@ -41,7 +41,7 @@ export const Hero: React.FC<HeroProps> = ({
       className="relative overflow-hidden bg-gradient-to-b from-[#F4F7FD] via-white to-white dark:from-[#0C152B] dark:via-[#060B17] dark:to-[#060B17] border-b border-slate-200/80 dark:border-white/10"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-14 sm:pt-14 sm:pb-18 lg:pt-16 lg:pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
@@ -62,7 +62,11 @@ export const Hero: React.FC<HeroProps> = ({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT_EXPO }}
-              className="font-display text-[36px] sm:text-[48px] lg:text-[56px] font-bold leading-[1.06] tracking-[-0.03em] text-[#0A1329] dark:text-white max-w-2xl"
+              className={`font-display font-bold leading-[1.08] tracking-[-0.03em] text-[#0A1329] dark:text-white lg:whitespace-nowrap ${
+                content.hero.title.length > 32
+                  ? 'text-[30px] sm:text-[38px] lg:text-[30px] xl:text-[36px]'
+                  : 'text-[32px] sm:text-[40px] lg:text-[36px] xl:text-[42px] 2xl:text-[44px]'
+              }`}
             >
               {content.hero.title}
             </motion.h1>
