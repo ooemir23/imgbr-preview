@@ -50,7 +50,7 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-12 gap-7 pb-8 border-b border-white/12">
             <div className="md:col-span-5">
               <a href="#top" className="inline-block">
-                <BrandMark theme="light" className="h-11 sm:h-12" />
+                <BrandMark theme="light" variant="footer" />
               </a>
               <p className="mt-3 text-[13.5px] leading-[1.6] text-slate-300 max-w-sm">
                 {content.footer.description}

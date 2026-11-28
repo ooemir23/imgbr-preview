@@ -188,7 +188,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       <header
-        className={`sticky top-0 z-40 h-18 transition-shadow duration-200 ${
+        className={`sticky top-0 z-40 h-[76px] sm:h-[88px] transition-shadow duration-200 ${
           scrolled
             ? 'bg-white/88 dark:bg-[#060B17]/88 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/10 shadow-xs'
             : 'bg-white/75 dark:bg-[#060B17]/75 backdrop-blur-md border-b border-slate-200/50 dark:border-white/8'
