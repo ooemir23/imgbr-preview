@@ -37,16 +37,16 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
       id="testimonials"
       className="border-b border-slate-200/80 dark:border-white/10 bg-[#F6F8FC] dark:bg-[#0B1222]"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-22">
-        <FadeUp className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-slate-200/80 dark:border-white/10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-12">
+        <FadeUp className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200/80 dark:border-white/10">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center rounded-full bg-[#EEF2FF] dark:bg-[#2B46B0]/25 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2B46B0] dark:text-[#9EB2FF] mb-3">
+            <span className="inline-flex items-center rounded-full bg-[#EEF2FF] dark:bg-[#2B46B0]/25 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2B46B0] dark:text-[#9EB2FF] mb-2.5">
               {content.testimonials.eyebrow}
             </span>
-            <h2 className="font-display text-[30px] sm:text-[38px] font-bold leading-[1.15] tracking-[-0.025em] text-[#0A1329] dark:text-white">
+            <h2 className="font-display text-[28px] sm:text-[34px] font-bold leading-[1.15] tracking-[-0.025em] text-[#0A1329] dark:text-white">
               {content.testimonials.title}
             </h2>
-            <p className="mt-2.5 text-[15px] leading-[1.6] text-slate-600 dark:text-slate-300">
+            <p className="mt-1.5 text-[14.5px] leading-[1.6] text-slate-600 dark:text-slate-300">
               {content.testimonials.subtitle}
             </p>
           </div>
@@ -75,10 +75,10 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
         )}
 
         {current && (
-          <div className="mt-10 space-y-6">
+          <div className="mt-6 space-y-4">
             {/* Animated Spotlight Card */}
-            <div className="rounded-3xl border border-slate-200/85 dark:border-white/10 bg-white dark:bg-[#10192D] p-7 sm:p-10 shadow-sm dark:shadow-black/30">
-              <div className="flex items-center justify-between gap-4 mb-6">
+            <div className="rounded-3xl border border-slate-200/85 dark:border-white/10 bg-white dark:bg-[#10192D] p-5 sm:p-7 shadow-sm dark:shadow-black/30">
+              <div className="flex items-center justify-between gap-4 mb-4">
                 <span className="inline-flex items-center gap-2 rounded-full bg-[#EEF2FF] dark:bg-[#2B46B0]/25 px-3.5 py-1 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#2B46B0] dark:text-[#9EB2FF]">
                   <Quote className="w-3.5 h-3.5" />
                   <span>{current.visaType}</span>
@@ -115,11 +115,11 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
                 >
-                  <blockquote className="font-display text-[20px] sm:text-[25px] font-medium leading-[1.45] text-[#0A1329] dark:text-white max-w-4xl">
+                  <blockquote className="font-display text-[18px] sm:text-[22px] font-medium leading-[1.45] text-[#0A1329] dark:text-white max-w-4xl">
                     “{current.quote}”
                   </blockquote>
 
-                  <div className="mt-7 pt-5 border-t border-slate-100 dark:border-white/10 flex items-center gap-3.5">
+                  <div className="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 flex items-center gap-3">
                     <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#2B46B0] dark:bg-[#3B5BDB] text-white text-sm font-bold uppercase">
                       {current.author.slice(0, 1)}
                     </span>

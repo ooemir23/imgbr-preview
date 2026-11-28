@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { Language, SITE_CONTENT } from './data/content';
+import { Language, SITE_CONTENT, SUPPORTED_LANGUAGES } from './data/content';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { AboutAndProcess } from './components/AboutAndProcess';
 import { ServicesExplorer } from './components/ServicesExplorer';
 import { Testimonials } from './components/Testimonials';
 import { ConsultationSection } from './components/ConsultationSection';
+import { HomeOfficeFeed } from './components/HomeOfficeFeed';
 import { Footer } from './components/Footer';
 import { ConsultationModal } from './components/ConsultationModal';
 import { ReviewModal } from './components/ReviewModal';
@@ -17,8 +18,11 @@ export type ThemeMode = 'light' | 'dark';
 function getInitialLanguage(): Language {
   if (typeof window === 'undefined') return 'en';
   const params = new URLSearchParams(window.location.search);
-  const paramLang = params.get('lang');
-  if (paramLang === 'ru' || window.location.pathname.endsWith('/rus')) {
+  const paramLang = params.get('lang') as Language | null;
+  if (paramLang && SUPPORTED_LANGUAGES.some((item) => item.code === paramLang)) {
+    return paramLang;
+  }
+  if (window.location.pathname.endsWith('/rus')) {
     return 'ru';
   }
   return 'en';
@@ -60,7 +64,7 @@ export function App() {
   }, [language, content.meta.title]);
 
   useEffect(() => {
-    const sectionIds = ['services', 'process', 'about', 'testimonials', 'contacts'];
+    const sectionIds = ['services', 'process', 'about', 'contacts', 'testimonials'];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -114,12 +118,13 @@ export function App() {
             onSelectService={(serviceTitle) => openConsultationModal('', serviceTitle)}
           />
           <AboutAndProcess content={content} />
+          <ConsultationSection language={language} content={content} />
           <Testimonials
             content={content}
             submittedNotice={reviewNotice}
             onOpenReviewModal={() => setReviewOpen(true)}
           />
-          <ConsultationSection language={language} content={content} />
+          <HomeOfficeFeed language={language} content={content} />
         </main>
 
         <Footer

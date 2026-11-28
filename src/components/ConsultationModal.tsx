@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, X } from 'lucide-react';
 import { CountryDialCode } from '../data/countries';
-import { Language, SiteContent } from '../data/content';
+import { Language, SiteContent, SUPPORTED_LANGUAGES } from '../data/content';
 import { EASE_OUT_EXPO } from './MotionPrimitives';
 import { PhoneInput } from './PhoneInput';
 
@@ -13,6 +13,10 @@ interface ConsultationModalProps {
   initialEmail?: string;
   initialService?: string;
   onClose: () => void;
+}
+
+function defaultCountryFor(language: Language): string {
+  return SUPPORTED_LANGUAGES.find((item) => item.code === language)?.defaultCountryIso ?? 'GB';
 }
 
 export const ConsultationModal: React.FC<ConsultationModalProps> = ({
@@ -26,7 +30,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   const [name, setName] = useState('');
   const [email, setEmail] = useState(initialEmail);
   const [phone, setPhone] = useState('');
-  const [countryIso, setCountryIso] = useState(language === 'ru' ? 'RU' : 'GB');
+  const [countryIso, setCountryIso] = useState(defaultCountryFor(language));
   const [service, setService] = useState(initialService);
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -35,7 +39,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
     if (open) {
       setEmail(initialEmail);
       setService(initialService);
-      setCountryIso(language === 'ru' ? 'RU' : 'GB');
+      setCountryIso(defaultCountryFor(language));
       setError('');
       setSubmitted(false);
     }

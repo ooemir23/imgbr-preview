@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Check, CheckCircle2, Copy, Mail, Send } from 'lucide-react';
 import { CountryDialCode } from '../data/countries';
-import { Language, SiteContent } from '../data/content';
+import { Language, SiteContent, SUPPORTED_LANGUAGES } from '../data/content';
 import { FadeUp } from './MotionPrimitives';
 import { PhoneInput } from './PhoneInput';
 
@@ -11,11 +11,15 @@ interface ConsultationSectionProps {
   content: SiteContent;
 }
 
+function defaultCountryFor(language: Language): string {
+  return SUPPORTED_LANGUAGES.find((item) => item.code === language)?.defaultCountryIso ?? 'GB';
+}
+
 export const ConsultationSection: React.FC<ConsultationSectionProps> = ({ language, content }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [countryIso, setCountryIso] = useState(language === 'ru' ? 'RU' : 'GB');
+  const [countryIso, setCountryIso] = useState(defaultCountryFor(language));
   const [interest, setInterest] = useState('');
   const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
@@ -23,7 +27,7 @@ export const ConsultationSection: React.FC<ConsultationSectionProps> = ({ langua
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    setCountryIso(language === 'ru' ? 'RU' : 'GB');
+    setCountryIso(defaultCountryFor(language));
   }, [language]);
 
   const serviceOptions = [
@@ -57,24 +61,24 @@ export const ConsultationSection: React.FC<ConsultationSectionProps> = ({ langua
   };
 
   return (
-    <section id="contacts" className="bg-white dark:bg-[#060B17] py-16 sm:py-22">
+    <section id="contacts" className="border-b border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#060B17] py-10 sm:py-12">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <FadeUp className="rounded-[32px] bg-[#0A1329] dark:bg-[#0D162B] dark:border dark:border-white/10 p-6 sm:p-10 lg:p-12 shadow-2xl shadow-[#0A1329]/15 dark:shadow-black/50">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <FadeUp className="rounded-[28px] bg-[#0A1329] dark:bg-[#0D162B] dark:border dark:border-white/10 p-5 sm:p-7 lg:p-9 shadow-2xl shadow-[#0A1329]/15 dark:shadow-black/50">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start">
             <div className="lg:col-span-5 text-white">
-              <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9EB2FF] mb-4">
+              <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9EB2FF] mb-3">
                 {content.consultationSection.eyebrow}
               </span>
 
-              <h2 className="font-display text-[32px] sm:text-[40px] font-bold leading-[1.12] tracking-[-0.025em] text-white">
+              <h2 className="font-display text-[28px] sm:text-[34px] font-bold leading-[1.12] tracking-[-0.025em] text-white">
                 {content.consultationSection.title}
               </h2>
 
-              <p className="mt-4 text-[15.5px] leading-[1.7] text-slate-300">
+              <p className="mt-3 text-[14.5px] leading-[1.6] text-slate-300">
                 {content.consultationSection.subtitle}
               </p>
 
-              <div className="mt-8 border-t border-white/12 pt-6 space-y-5">
+              <div className="mt-6 border-t border-white/12 pt-5 space-y-4">
                 <div>
                   <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                     {content.consultationSection.emailLabel}
@@ -140,7 +144,7 @@ export const ConsultationSection: React.FC<ConsultationSectionProps> = ({ langua
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-3xl bg-white dark:bg-[#121D36] dark:border dark:border-white/10 p-6 sm:p-8 shadow-xl">
+              <div className="rounded-2xl bg-white dark:bg-[#121D36] dark:border dark:border-white/10 p-5 sm:p-6 shadow-xl">
                 {submitted ? (
                   <motion.div
                     initial={{ opacity: 0, scale: 0.96 }}

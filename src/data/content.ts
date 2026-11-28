@@ -1,4 +1,21 @@
-export type Language = 'en' | 'ru';
+import { LOCALE_EXTRA } from './localesExtra';
+
+export type Language = 'en' | 'tr' | 'it' | 'fr' | 'ru';
+
+export interface LanguageOption {
+  code: Language;
+  shortLabel: string;
+  nativeName: string;
+  defaultCountryIso: string;
+}
+
+export const SUPPORTED_LANGUAGES: LanguageOption[] = [
+  { code: 'en', shortLabel: 'EN', nativeName: 'English', defaultCountryIso: 'GB' },
+  { code: 'tr', shortLabel: 'TR', nativeName: 'Türkçe', defaultCountryIso: 'TR' },
+  { code: 'it', shortLabel: 'IT', nativeName: 'Italiano', defaultCountryIso: 'IT' },
+  { code: 'fr', shortLabel: 'FR', nativeName: 'Français', defaultCountryIso: 'FR' },
+  { code: 'ru', shortLabel: 'RU', nativeName: 'Русский', defaultCountryIso: 'RU' },
+];
 
 export type VisaCategory = 'all' | 'work' | 'family' | 'study' | 'visit';
 
@@ -167,6 +184,17 @@ export interface SiteContent {
     successTitle: string;
     successBody: string;
     doneButton: string;
+  };
+  homeOffice: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    liveBadge: string;
+    loadingText: string;
+    errorFallbackText: string;
+    viewOnGovUk: string;
+    quickLinksTitle: string;
+    quickLinks: { label: string; href: string }[];
   };
   legal: {
     privacyLabel: string;
@@ -559,6 +587,35 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       successTitle: 'Thank you for your feedback',
       successBody: 'Your review has been submitted. We appreciate you taking the time to share your experience.',
       doneButton: 'Close',
+    },
+    homeOffice: {
+      eyebrow: 'Official UKVI / GOV.UK Feed',
+      title: 'Live Home Office updates',
+      subtitle:
+        'Latest official UK Visas and Immigration publications pulled live from GOV.UK.',
+      liveBadge: 'GOV.UK Live',
+      loadingText: 'Fetching official GOV.UK updates…',
+      errorFallbackText: 'Live feed temporarily unavailable — open official GOV.UK resources directly.',
+      viewOnGovUk: 'View on GOV.UK',
+      quickLinksTitle: 'Direct Home Office Tools',
+      quickLinks: [
+        {
+          label: 'Visa Processing Times',
+          href: 'https://www.gov.uk/guidance/visa-processing-times-applications-outside-the-uk',
+        },
+        {
+          label: 'Licensed Sponsor Register',
+          href: 'https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers',
+        },
+        {
+          label: 'Visa Fees & IHS',
+          href: 'https://www.gov.uk/visa-fees',
+        },
+        {
+          label: 'Immigration Rules',
+          href: 'https://www.gov.uk/guidance/immigration-rules',
+        },
+      ],
     },
     legal: {
       privacyLabel: 'Privacy Notice',
@@ -969,6 +1026,35 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       successBody: 'Мы получили ваш отзыв и благодарим за уделённое время.',
       doneButton: 'Закрыть',
     },
+    homeOffice: {
+      eyebrow: 'Официальная лента UKVI / GOV.UK',
+      title: 'Обновления Home Office в реальном времени',
+      subtitle:
+        'Свежие официальные публикации UK Visas and Immigration напрямую с портала GOV.UK.',
+      liveBadge: 'GOV.UK Live',
+      loadingText: 'Загрузка официальных обновлений GOV.UK…',
+      errorFallbackText: 'Прямая лента временно недоступна — откройте официальные разделы GOV.UK.',
+      viewOnGovUk: 'Открыть на GOV.UK',
+      quickLinksTitle: 'Прямые ресурсы Home Office',
+      quickLinks: [
+        {
+          label: 'Сроки рассмотрения виз',
+          href: 'https://www.gov.uk/guidance/visa-processing-times-applications-outside-the-uk',
+        },
+        {
+          label: 'Реестр лицензированных спонсоров',
+          href: 'https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers',
+        },
+        {
+          label: 'Визовые сборы и IHS',
+          href: 'https://www.gov.uk/visa-fees',
+        },
+        {
+          label: 'Иммиграционные правила',
+          href: 'https://www.gov.uk/guidance/immigration-rules',
+        },
+      ],
+    },
     legal: {
       privacyLabel: 'Политика конфиденциальности',
       termsLabel: 'Условия использования',
@@ -1018,4 +1104,5 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       noResults: 'Страна не найдена',
     },
   },
+  ...LOCALE_EXTRA,
 };

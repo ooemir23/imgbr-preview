@@ -40,20 +40,20 @@ export const Hero: React.FC<HeroProps> = ({
       ref={heroRef}
       className="relative overflow-hidden bg-gradient-to-b from-[#F4F7FD] via-white to-white dark:from-[#0C152B] dark:via-[#060B17] dark:to-[#060B17] border-b border-slate-200/80 dark:border-white/10"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-14 sm:pt-14 sm:pb-18 lg:pt-16 lg:pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-8 sm:pt-8 sm:pb-10 lg:pt-9 lg:pb-11">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-9 items-center">
           <div className="lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#EEF2FF] dark:bg-[#2B46B0]/25 border border-[#2B46B0]/15 dark:border-[#6D8BFF]/30 px-3.5 py-1.5 mb-6"
+              className="inline-flex items-center gap-2 rounded-full bg-[#EEF2FF] dark:bg-[#2B46B0]/25 border border-[#2B46B0]/15 dark:border-[#6D8BFF]/30 px-3 py-1 mb-4"
             >
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2B46B0] dark:bg-[#7A95FF] opacity-60" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2B46B0] dark:bg-[#7A95FF]" />
               </span>
-              <span className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#2B46B0] dark:text-[#A9BCFF]">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#2B46B0] dark:text-[#A9BCFF]">
                 {content.hero.eyebrow}
               </span>
             </motion.div>
@@ -64,8 +64,8 @@ export const Hero: React.FC<HeroProps> = ({
               transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT_EXPO }}
               className={`font-display font-bold leading-[1.08] tracking-[-0.03em] text-[#0A1329] dark:text-white lg:whitespace-nowrap ${
                 content.hero.title.length > 32
-                  ? 'text-[30px] sm:text-[38px] lg:text-[30px] xl:text-[36px]'
-                  : 'text-[32px] sm:text-[40px] lg:text-[36px] xl:text-[42px] 2xl:text-[44px]'
+                  ? 'text-[30px] sm:text-[36px] lg:text-[28px] xl:text-[34px]'
+                  : 'text-[32px] sm:text-[38px] lg:text-[35px] xl:text-[42px] 2xl:text-[44px]'
               }`}
             >
               {content.hero.title}
@@ -75,7 +75,7 @@ export const Hero: React.FC<HeroProps> = ({
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.16, ease: EASE_OUT_EXPO }}
-              className="mt-5 text-[16px] sm:text-[18px] leading-[1.68] text-slate-600 dark:text-slate-300 max-w-xl"
+              className="mt-3.5 text-[15.5px] sm:text-[17px] leading-[1.6] text-slate-600 dark:text-slate-300 max-w-xl"
             >
               {content.hero.subtitle}
             </motion.p>
@@ -85,7 +85,7 @@ export const Hero: React.FC<HeroProps> = ({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.24, ease: EASE_OUT_EXPO }}
               onSubmit={handleSubmit}
-              className="mt-8 max-w-xl rounded-2xl border border-slate-200 dark:border-white/12 bg-white dark:bg-[#10192D] p-1.5 shadow-lg shadow-slate-900/5 dark:shadow-black/30 flex flex-col sm:flex-row gap-2 focus-within:border-[#2B46B0] dark:focus-within:border-[#6D8BFF] focus-within:ring-4 focus-within:ring-[#2B46B0]/10 dark:focus-within:ring-[#5E7EFF]/20 transition-all"
+              className="mt-6 max-w-xl rounded-2xl border border-slate-200 dark:border-white/12 bg-white dark:bg-[#10192D] p-1.5 shadow-lg shadow-slate-900/5 dark:shadow-black/30 flex flex-col sm:flex-row gap-2 focus-within:border-[#2B46B0] dark:focus-within:border-[#6D8BFF] focus-within:ring-4 focus-within:ring-[#2B46B0]/10 dark:focus-within:ring-[#5E7EFF]/20 transition-all"
             >
               <label htmlFor="hero-email" className="sr-only">
                 {content.consultationSection.form.emailLabel}
@@ -96,13 +96,13 @@ export const Hero: React.FC<HeroProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={content.hero.emailPlaceholder}
-                className="flex-1 px-4 py-3 text-[15px] text-[#0A1329] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 bg-transparent focus:outline-none"
+                className="flex-1 px-4 py-2.5 text-[14.5px] text-[#0A1329] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 bg-transparent focus:outline-none"
               />
               <motion.button
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#2B46B0] dark:bg-[#3B5BDB] text-white text-[14px] font-semibold hover:bg-[#1E358F] dark:hover:bg-[#4C6EF5] shadow-sm shadow-[#2B46B0]/25 transition-colors shrink-0 cursor-pointer group"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#2B46B0] dark:bg-[#3B5BDB] text-white text-[13.5px] font-semibold hover:bg-[#1E358F] dark:hover:bg-[#4C6EF5] shadow-sm shadow-[#2B46B0]/25 transition-colors shrink-0 cursor-pointer group"
               >
                 <span>{content.hero.ctaButton}</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -113,7 +113,7 @@ export const Hero: React.FC<HeroProps> = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.34 }}
-              className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13.5px] text-slate-500 dark:text-slate-400"
+              className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-slate-500 dark:text-slate-400"
             >
               <a
                 href={`mailto:${content.brand.email}`}
@@ -141,7 +141,7 @@ export const Hero: React.FC<HeroProps> = ({
               transition={{ duration: 0.65, delay: 0.14, ease: EASE_OUT_EXPO }}
               className="relative"
             >
-              <div className="relative rounded-[28px] overflow-hidden border border-slate-200/80 dark:border-white/12 shadow-2xl shadow-[#0A1329]/10 dark:shadow-black/50 bg-[#F6F8FC] dark:bg-[#10192D] aspect-[4/5]">
+              <div className="relative rounded-[24px] overflow-hidden border border-slate-200/80 dark:border-white/12 shadow-2xl shadow-[#0A1329]/10 dark:shadow-black/50 bg-[#F6F8FC] dark:bg-[#10192D] aspect-[4/4.3] lg:max-h-[450px]">
                 <motion.img
                   style={{ y: imageY }}
                   src={`${import.meta.env.BASE_URL}images/london-hero.jpg`}
@@ -189,7 +189,7 @@ export const Hero: React.FC<HeroProps> = ({
       </div>
 
       {/* Smooth interactive visa marquee */}
-      <div className="marquee-wrapper border-t border-slate-200/80 dark:border-white/10 bg-[#F6F8FC] dark:bg-[#0B1222] py-3.5 overflow-hidden">
+      <div className="marquee-wrapper border-t border-slate-200/80 dark:border-white/10 bg-[#F6F8FC] dark:bg-[#0B1222] py-2.5 overflow-hidden">
         <div className="animate-marquee items-center gap-3">
           {[...marqueeRoutes, ...marqueeRoutes].map((route, idx) => (
             <button

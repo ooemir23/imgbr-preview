@@ -43,7 +43,7 @@ export const ServicesExplorer: React.FC<ServicesExplorerProps> = ({ content, onS
       transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
     >
       <p className="text-[15.5px] leading-[1.7] text-slate-600 dark:text-slate-300 max-w-2xl mb-8">{intro}</p>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {pillars.map((pillar, idx) => (
           <motion.article
             key={pillar.id}
@@ -51,26 +51,26 @@ export const ServicesExplorer: React.FC<ServicesExplorerProps> = ({ content, onS
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: idx * 0.06, ease: EASE_OUT_EXPO }}
             whileHover={{ y: -4 }}
-            className="rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#10192D] p-7 shadow-xs hover:shadow-xl hover:shadow-[#2B46B0]/8 dark:hover:shadow-black/40 hover:border-[#2B46B0]/30 dark:hover:border-[#6D8BFF]/40 transition-all flex flex-col justify-between"
+            className="rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#10192D] p-5 shadow-xs hover:shadow-xl hover:shadow-[#2B46B0]/8 dark:hover:shadow-black/40 hover:border-[#2B46B0]/30 dark:hover:border-[#6D8BFF]/40 transition-all flex flex-col justify-between"
           >
             <div>
-              <div className="inline-flex items-center justify-center w-9 h-9 rounded-2xl bg-[#EEF2FF] dark:bg-[#2B46B0]/30 text-[#2B46B0] dark:text-[#9EB2FF] font-display text-sm font-bold mb-4">
+              <div className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#EEF2FF] dark:bg-[#2B46B0]/30 text-[#2B46B0] dark:text-[#9EB2FF] font-display text-xs font-bold mb-3">
                 0{idx + 1}
               </div>
-              <h3 className="font-display text-[21px] font-bold leading-snug text-[#0A1329] dark:text-white">
+              <h3 className="font-display text-[19px] font-bold leading-snug text-[#0A1329] dark:text-white">
                 {pillar.title}
               </h3>
-              <p className="mt-2.5 text-[14px] leading-[1.6] text-slate-600 dark:text-slate-300">
+              <p className="mt-2 text-[13.5px] leading-[1.55] text-slate-600 dark:text-slate-300">
                 {pillar.description}
               </p>
-              <ul className="mt-5 pt-5 border-t border-slate-100 dark:border-white/10 space-y-3">
+              <ul className="mt-4 pt-4 border-t border-slate-100 dark:border-white/10 space-y-2">
                 {pillar.bullets.map((bullet, bIdx) => (
                   <li
                     key={bIdx}
-                    className="flex items-start gap-2.5 text-[13.5px] leading-[1.55] text-[#0A1329] dark:text-slate-200"
+                    className="flex items-start gap-2 text-[13px] leading-[1.5] text-[#0A1329] dark:text-slate-200"
                   >
-                    <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#EEF2FF] dark:bg-[#2B46B0]/30 text-[#2B46B0] dark:text-[#9EB2FF] shrink-0 mt-0.5">
-                      <Check className="w-3 h-3" />
+                    <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#EEF2FF] dark:bg-[#2B46B0]/30 text-[#2B46B0] dark:text-[#9EB2FF] shrink-0 mt-0.5">
+                      <Check className="w-2.5 h-2.5" />
                     </span>
                     <span>{bullet}</span>
                   </li>
@@ -78,7 +78,7 @@ export const ServicesExplorer: React.FC<ServicesExplorerProps> = ({ content, onS
               </ul>
             </div>
 
-            <div className="mt-7 pt-5 border-t border-slate-100 dark:border-white/10">
+            <div className="mt-5 pt-4 border-t border-slate-100 dark:border-white/10">
               <button
                 type="button"
                 onClick={() => onSelectService(pillar.title)}
@@ -99,16 +99,16 @@ export const ServicesExplorer: React.FC<ServicesExplorerProps> = ({ content, onS
       id="services"
       className="border-b border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#060B17]"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-22">
-        <FadeUp className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-slate-200/80 dark:border-white/10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-12">
+        <FadeUp className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-5 border-b border-slate-200/80 dark:border-white/10">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center rounded-full bg-[#EEF2FF] dark:bg-[#2B46B0]/25 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2B46B0] dark:text-[#9EB2FF] mb-3">
+            <span className="inline-flex items-center rounded-full bg-[#EEF2FF] dark:bg-[#2B46B0]/25 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#2B46B0] dark:text-[#9EB2FF] mb-2.5">
               {content.services.eyebrow}
             </span>
-            <h2 className="font-display text-[30px] sm:text-[38px] font-bold leading-[1.12] tracking-[-0.025em] text-[#0A1329] dark:text-white">
+            <h2 className="font-display text-[28px] sm:text-[34px] font-bold leading-[1.12] tracking-[-0.025em] text-[#0A1329] dark:text-white">
               {content.services.title}
             </h2>
-            <p className="mt-3 text-[15.5px] leading-[1.65] text-slate-600 dark:text-slate-300">
+            <p className="mt-2 text-[14.5px] leading-[1.6] text-slate-600 dark:text-slate-300">
               {content.services.subtitle}
             </p>
           </div>
@@ -147,7 +147,7 @@ export const ServicesExplorer: React.FC<ServicesExplorerProps> = ({ content, onS
           </div>
         </FadeUp>
 
-        <div className="pt-8">
+        <div className="pt-5">
           <AnimatePresence mode="wait">
             {activeTab === 'visas' && (
               <motion.div
@@ -157,11 +157,11 @@ export const ServicesExplorer: React.FC<ServicesExplorerProps> = ({ content, onS
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
               >
-                <p className="text-[15.5px] leading-[1.7] text-slate-600 dark:text-slate-300 max-w-2xl mb-6">
+                <p className="text-[14.5px] leading-[1.6] text-slate-600 dark:text-slate-300 max-w-2xl mb-4">
                   {content.services.visasIntro}
                 </p>
 
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
                   <div className="flex flex-wrap gap-2">
                     {categoryKeys.map((cat) => {
                       const active = visaCategory === cat;
@@ -222,7 +222,7 @@ export const ServicesExplorer: React.FC<ServicesExplorerProps> = ({ content, onS
                     </button>
                   </div>
                 ) : (
-                  <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
                     <AnimatePresence>
                       {filteredVisas.map((visa) => (
                         <motion.article
@@ -233,16 +233,16 @@ export const ServicesExplorer: React.FC<ServicesExplorerProps> = ({ content, onS
                           exit={{ opacity: 0, scale: 0.96 }}
                           transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
                           whileHover={{ y: -3 }}
-                          className="rounded-2xl border border-slate-200/85 dark:border-white/10 bg-white dark:bg-[#10192D] p-6 flex flex-col justify-between gap-4 shadow-xs hover:shadow-xl hover:shadow-[#2B46B0]/8 dark:hover:shadow-black/40 hover:border-[#2B46B0]/35 dark:hover:border-[#6D8BFF]/40 transition-all group"
+                          className="rounded-2xl border border-slate-200/85 dark:border-white/10 bg-white dark:bg-[#10192D] p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-xs hover:shadow-xl hover:shadow-[#2B46B0]/8 dark:hover:shadow-black/40 hover:border-[#2B46B0]/35 dark:hover:border-[#6D8BFF]/40 transition-all group"
                         >
                           <div>
-                            <span className="inline-flex items-center rounded-full bg-[#EEF2FF] dark:bg-[#2B46B0]/25 px-2.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#2B46B0] dark:text-[#9EB2FF]">
+                            <span className="inline-flex items-center rounded-full bg-[#EEF2FF] dark:bg-[#2B46B0]/25 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#2B46B0] dark:text-[#9EB2FF]">
                               {content.services.visaFilters[visa.category]}
                             </span>
-                            <h3 className="mt-3 font-display text-[18.5px] font-bold leading-snug text-[#0A1329] dark:text-white">
+                            <h3 className="mt-2 font-display text-[17px] font-bold leading-snug text-[#0A1329] dark:text-white">
                               {visa.title}
                             </h3>
-                            <p className="mt-2 text-[13.5px] leading-[1.6] text-slate-600 dark:text-slate-300">
+                            <p className="mt-1.5 text-[13px] leading-[1.55] text-slate-600 dark:text-slate-300">
                               {visa.summary}
                             </p>
                           </div>

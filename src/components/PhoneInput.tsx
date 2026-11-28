@@ -32,6 +32,24 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
   const wrapperRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
 
+  const displayNames = useMemo(() => {
+    try {
+      return new Intl.DisplayNames([language], { type: 'region' });
+    } catch {
+      return null;
+    }
+  }, [language]);
+
+  const getCountryName = (country: CountryDialCode): string => {
+    if (language === 'ru') return country.nameRu;
+    if (language === 'en') return country.nameEn;
+    try {
+      return displayNames?.of(country.iso) ?? country.nameEn;
+    } catch {
+      return country.nameEn;
+    }
+  };
+
   const selectedCountry = useMemo(
     () => COUNTRY_DIAL_CODES.find((c) => c.iso === countryIso) ?? COUNTRY_DIAL_CODES[0],
     [countryIso],
@@ -41,15 +59,16 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
     const q = query.trim().toLowerCase();
     if (!q) return COUNTRY_DIAL_CODES;
     return COUNTRY_DIAL_CODES.filter((country) => {
-      const name = (language === 'ru' ? country.nameRu : country.nameEn).toLowerCase();
+      const localized = getCountryName(country).toLowerCase();
       return (
-        name.includes(q) ||
+        localized.includes(q) ||
         country.nameEn.toLowerCase().includes(q) ||
+        country.nameRu.toLowerCase().includes(q) ||
         country.dialCode.includes(q) ||
         country.iso.toLowerCase().includes(q)
       );
     });
-  }, [query, language]);
+  }, [query, language, displayNames]);
 
   useEffect(() => {
     if (!open) return;
@@ -129,7 +148,7 @@ export const PhoneInput: React.FC<PhoneInputProps> = ({
               ) : (
                 filteredCountries.map((country) => {
                   const isSelected = country.iso === selectedCountry.iso;
-                  const label = language === 'ru' ? country.nameRu : country.nameEn;
+                  const label = getCountryName(country);
                   return (
                     <li key={`${country.iso}-${country.dialCode}`}>
                       <button
