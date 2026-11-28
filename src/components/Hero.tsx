@@ -140,9 +140,9 @@ export const Hero: React.FC<HeroProps> = ({
               initial={{ opacity: 0, scale: 0.96, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.14, ease: EASE_OUT_EXPO }}
-              className="w-full max-w-[380px] lg:ml-auto mx-auto space-y-3"
+              className="w-full max-w-[420px] lg:ml-auto mx-auto space-y-3"
             >
-              <div className="relative rounded-[22px] overflow-hidden border border-slate-200/80 dark:border-white/12 shadow-xl shadow-[#0A1329]/10 dark:shadow-black/50 bg-[#EEF4FE] dark:bg-[#10192D] aspect-[4/4.2] lg:max-h-[370px]">
+              <div className="relative w-full rounded-[22px] overflow-hidden border border-slate-200/80 dark:border-white/12 shadow-xl shadow-[#0A1329]/10 dark:shadow-black/50 bg-[#EEF4FE] dark:bg-[#10192D] aspect-[4/4.1]">
                 <motion.img
                   style={{ y: imageY }}
                   src={`${import.meta.env.BASE_URL}images/uk-visa-hero.jpg`}
