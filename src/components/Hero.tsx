@@ -3,7 +3,6 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Mail } from 'lucide-react';
 import { SiteContent } from '../data/content';
 import { EASE_OUT_EXPO } from './MotionPrimitives';
-import { TelegramIcon } from './TelegramIcon';
 
 interface HeroProps {
   content: SiteContent;
@@ -122,15 +121,6 @@ export const Hero: React.FC<HeroProps> = ({
               >
                 <Mail className="w-4 h-4 text-[#2B46B0] dark:text-[#7A95FF]" />
                 <span>{content.brand.email}</span>
-              </a>
-              <a
-                href={content.brand.telegramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-[#2B46B0] dark:hover:text-[#9EB2FF] transition-colors"
-              >
-                <TelegramIcon className="w-4 h-4 text-[#229ED9]" />
-                <span>Telegram {content.brand.telegramHandle}</span>
               </a>
             </motion.div>
           </div>

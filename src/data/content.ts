@@ -55,8 +55,6 @@ export interface SiteContent {
     name: string;
     tagline: string;
     email: string;
-    telegramUrl: string;
-    telegramHandle: string;
   };
   nav: {
     about: string;
@@ -134,8 +132,6 @@ export interface SiteContent {
     emailLabel: string;
     copyEmail: string;
     copiedEmail: string;
-    telegramLabel: string;
-    telegramCta: string;
     expectTitle: string;
     expectItems: string[];
     form: {
@@ -230,8 +226,6 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       name: 'ImmiGreatBritain',
       tagline: 'UK Visas · Immigration · Relocation',
       email: 'info@imgbr.co.uk',
-      telegramUrl: 'https://t.me/immigreatbritain',
-      telegramHandle: '@immigreatbritain',
     },
     nav: {
       about: 'About',
@@ -252,7 +246,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         'Comprehensive legal support at all stages of immigration to the UK — from obtaining and extending visas to applying for permanent residence and citizenship.',
       emailPlaceholder: 'name@example.com',
       ctaButton: 'Request Consultation',
-      directNote: 'Direct enquiries via info@imgbr.co.uk or Telegram.',
+      directNote: 'Direct enquiries via info@imgbr.co.uk.',
       imageAlt: 'Editorial illustration of a UK passport, approval seal, flight route, and London skyline',
       scopeBar: ['Visas', 'Immigration', 'Relocation'],
       exploreRoutesCta: 'Explore UK visa routes',
@@ -532,8 +526,6 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       emailLabel: 'Direct Email',
       copyEmail: 'Copy',
       copiedEmail: 'Copied',
-      telegramLabel: 'Telegram Channel & Direct Desk',
-      telegramCta: 'Message on Telegram',
       expectTitle: 'What happens next',
       expectItems: [
         'Initial review of your preferred visa or relocation objective',
@@ -555,7 +547,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         emailError: 'Please enter a valid email address.',
         successTitle: 'Consultation request received',
         successBody:
-          'Thank you. We have recorded your enquiry and will respond via email or phone shortly. For immediate messaging, you may also reach us on Telegram or at info@imgbr.co.uk.',
+          'Thank you. We have recorded your enquiry and will respond via email or phone shortly. For immediate messaging, you may also reach us at info@imgbr.co.uk.',
         sendAnother: 'Submit another enquiry',
       },
     },
@@ -676,8 +668,6 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       name: 'ImmiGreatBritain',
       tagline: 'Визы · Иммиграция · Переезд в Великобританию',
       email: 'info@imgbr.co.uk',
-      telegramUrl: 'https://t.me/immigreatbritain',
-      telegramHandle: '@immigreatbritain',
     },
     nav: {
       about: 'О компании',
@@ -698,7 +688,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         'Комплексная юридическая поддержка на всех этапах иммиграции в Великобританию — от получения визы и её продления до подачи на ПМЖ и гражданство.',
       emailPlaceholder: 'name@example.com',
       ctaButton: 'Оставить заявку',
-      directNote: 'Прямая связь: info@imgbr.co.uk или Telegram.',
+      directNote: 'Прямая связь: info@imgbr.co.uk.',
       imageAlt: 'Иллюстрация с паспортом, визовой отметкой, маршрутом перелёта и силуэтом Лондона',
       scopeBar: ['Визы', 'Иммиграция', 'Релокация'],
       exploreRoutesCta: 'Смотреть все визы',
@@ -970,8 +960,6 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
       emailLabel: 'Электронная почта',
       copyEmail: 'Копировать',
       copiedEmail: 'Скопировано',
-      telegramLabel: 'Telegram-канал и связь',
-      telegramCta: 'Написать в Telegram',
       expectTitle: 'Как проходит обращение',
       expectItems: [
         'Первичная оценка вашей иммиграционной задачи',
@@ -993,7 +981,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         emailError: 'Пожалуйста, введите корректный адрес электронной почты.',
         successTitle: 'Заявка отправлена',
         successBody:
-          'Спасибо! Мы получили ваш запрос и свяжемся с вами в ближайшее время. Также вы можете написать нам на info@imgbr.co.uk или в Telegram.',
+          'Спасибо! Мы получили ваш запрос и свяжемся с вами в ближайшее время. Также вы можете написать нам на info@imgbr.co.uk.',
         sendAnother: 'Отправить ещё одну заявку',
       },
     },

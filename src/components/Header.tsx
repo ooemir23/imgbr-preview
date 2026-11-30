@@ -5,7 +5,6 @@ import { ThemeMode } from '../App';
 import { Language, SiteContent, SUPPORTED_LANGUAGES } from '../data/content';
 import { BrandMark } from './BrandMark';
 import { EASE_OUT_EXPO, ScrollProgressBar } from './MotionPrimitives';
-import { TelegramIcon } from './TelegramIcon';
 
 interface HeaderProps {
   language: Language;
@@ -232,18 +231,6 @@ export const Header: React.FC<HeaderProps> = ({
             {renderThemeToggle()}
             {renderLangDropdown(desktopLangRef)}
 
-            <motion.a
-              whileHover={{ y: -1 }}
-              whileTap={{ scale: 0.96 }}
-              href={content.brand.telegramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Telegram ${content.brand.telegramHandle}`}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-slate-200 dark:border-white/15 bg-white dark:bg-[#10192D] text-[#229ED9] hover:border-[#229ED9]/50 hover:bg-[#229ED9]/10 transition-colors"
-            >
-              <TelegramIcon className="w-5 h-5" />
-            </motion.a>
-
             <motion.button
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.97 }}
@@ -333,15 +320,6 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   {content.nav.consultationCta}
                 </button>
-                <a
-                  href={content.brand.telegramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-full text-sm font-medium border border-slate-200 dark:border-white/12 bg-[#F6F8FC] dark:bg-[#10192D] text-[#0A1329] dark:text-slate-100 hover:border-[#2B46B0] transition-colors"
-                >
-                  <TelegramIcon className="w-4 h-4 text-[#229ED9]" />
-                  <span>{content.brand.telegramHandle}</span>
-                </a>
               </div>
             </motion.div>
           </div>

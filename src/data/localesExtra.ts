@@ -11,8 +11,6 @@ export const LOCALE_EXTRA: Record<'tr' | 'it' | 'fr', SiteContent> = {
       name: 'ImmiGreatBritain',
       tagline: 'Vizeler · Göçmenlik · Birleşik Krallık Yerleşimi',
       email: 'info@imgbr.co.uk',
-      telegramUrl: 'https://t.me/immigreatbritain',
-      telegramHandle: '@immigreatbritain',
     },
     nav: {
       about: 'Hakkımızda',
@@ -33,7 +31,7 @@ export const LOCALE_EXTRA: Record<'tr' | 'it' | 'fr', SiteContent> = {
         'Vize alımı ve uzatılmasından kalıcı oturum (ILR) ve vatandaşlık başvurularına kadar Birleşik Krallık göçmenlik sürecinin her aşamasında kapsamlı hukuki destek.',
       emailPlaceholder: 'ad@ornek.com',
       ctaButton: 'Danışmanlık Alın',
-      directNote: 'Doğrudan iletişim: info@imgbr.co.uk veya Telegram.',
+      directNote: 'Doğrudan iletişim: info@imgbr.co.uk.',
       imageAlt: 'Pasaport, vize onayı, uçuş rotası ve Londra siluetini gösteren editoryal çizim',
       scopeBar: ['Vizeler', 'Göçmenlik', 'Yerleşim'],
       exploreRoutesCta: 'Birleşik Krallık vize türlerini inceleyin',
@@ -313,8 +311,6 @@ export const LOCALE_EXTRA: Record<'tr' | 'it' | 'fr', SiteContent> = {
       emailLabel: 'Doğrudan E-posta',
       copyEmail: 'Kopyala',
       copiedEmail: 'Kopyalandı',
-      telegramLabel: 'Telegram Kanalı ve Doğrudan Hat',
-      telegramCta: 'Telegram üzerinden yazın',
       expectTitle: 'Sonraki adımlar',
       expectItems: [
         'Hedeflediğiniz vize veya yerleşim planının ön değerlendirmesi',
@@ -336,7 +332,7 @@ export const LOCALE_EXTRA: Record<'tr' | 'it' | 'fr', SiteContent> = {
         emailError: 'Lütfen geçerli bir e-posta adresi girin.',
         successTitle: 'Danışmanlık talebiniz alındı',
         successBody:
-          'Teşekkürler. Talebinizi kaydettik; en kısa sürede e-posta veya telefon ile dönüş yapacağız. Acil mesajlar için Telegram veya info@imgbr.co.uk üzerinden de ulaşabilirsiniz.',
+          'Teşekkürler. Talebinizi kaydettik; en kısa sürede e-posta veya telefon ile dönüş yapacağız. Acil mesajlar için info@imgbr.co.uk üzerinden de ulaşabilirsiniz.',
         sendAnother: 'Yeni talep gönder',
       },
     },
@@ -457,8 +453,6 @@ export const LOCALE_EXTRA: Record<'tr' | 'it' | 'fr', SiteContent> = {
       name: 'ImmiGreatBritain',
       tagline: 'Visti · Immigrazione · Trasferimento UK',
       email: 'info@imgbr.co.uk',
-      telegramUrl: 'https://t.me/immigreatbritain',
-      telegramHandle: '@immigreatbritain',
     },
     nav: {
       about: 'Chi siamo',
@@ -479,7 +473,7 @@ export const LOCALE_EXTRA: Record<'tr' | 'it' | 'fr', SiteContent> = {
         'Assistenza legale completa in ogni fase dell’immigrazione nel Regno Unito — dall’ottenimento e rinnovo dei visti fino al permesso permanente (ILR) e alla cittadinanza.',
       emailPlaceholder: 'nome@esempio.com',
       ctaButton: 'Richiedi Consulenza',
-      directNote: 'Contatto diretto: info@imgbr.co.uk o Telegram.',
+      directNote: 'Contatto diretto: info@imgbr.co.uk.',
       imageAlt: 'Illustrazione editoriale con passaporto, timbro visto, rotta aerea e skyline di Londra',
       scopeBar: ['Visti', 'Immigrazione', 'Trasferimento'],
       exploreRoutesCta: 'Esplora i visti per il Regno Unito',
@@ -759,8 +753,6 @@ export const LOCALE_EXTRA: Record<'tr' | 'it' | 'fr', SiteContent> = {
       emailLabel: 'Email Diretta',
       copyEmail: 'Copia',
       copiedEmail: 'Copiato',
-      telegramLabel: 'Canale e Contatto Telegram',
-      telegramCta: 'Scrivi su Telegram',
       expectTitle: 'Come procediamo',
       expectItems: [
         'Valutazione iniziale del visto o obiettivo di trasferimento',
@@ -782,7 +774,7 @@ export const LOCALE_EXTRA: Record<'tr' | 'it' | 'fr', SiteContent> = {
         emailError: 'Inserisci un indirizzo email valido.',
         successTitle: 'Richiesta di consulenza ricevuta',
         successBody:
-          'Grazie. Abbiamo registrato la tua richiesta e ti contatteremo a breve via email o telefono. Per urgenze puoi scriverci su Telegram o a info@imgbr.co.uk.',
+          'Grazie. Abbiamo registrato la tua richiesta e ti contatteremo a breve via email o telefono. Per urgenze puoi scriverci a info@imgbr.co.uk.',
         sendAnother: 'Invia un’altra richiesta',
       },
     },
@@ -903,8 +895,6 @@ export const LOCALE_EXTRA: Record<'tr' | 'it' | 'fr', SiteContent> = {
       name: 'ImmiGreatBritain',
       tagline: 'Visas · Immigration · Relocalisation UK',
       email: 'info@imgbr.co.uk',
-      telegramUrl: 'https://t.me/immigreatbritain',
-      telegramHandle: '@immigreatbritain',
     },
     nav: {
       about: 'À propos',
@@ -925,7 +915,7 @@ export const LOCALE_EXTRA: Record<'tr' | 'it' | 'fr', SiteContent> = {
         'Accompagnement juridique complet à chaque étape de votre immigration au Royaume-Uni — de l’obtention et du renouvellement de visa jusqu’à la résidence permanente et la citoyenneté.',
       emailPlaceholder: 'nom@exemple.com',
       ctaButton: 'Demander un Conseil',
-      directNote: 'Contact direct : info@imgbr.co.uk ou Telegram.',
+      directNote: 'Contact direct : info@imgbr.co.uk.',
       imageAlt: 'Illustration éditoriale avec passeport, validation de visa, trajet aérien et silhouette de Londres',
       scopeBar: ['Visas', 'Immigration', 'Relocalisation'],
       exploreRoutesCta: 'Découvrir les visas britanniques',
@@ -1205,8 +1195,6 @@ export const LOCALE_EXTRA: Record<'tr' | 'it' | 'fr', SiteContent> = {
       emailLabel: 'Email Direct',
       copyEmail: 'Copier',
       copiedEmail: 'Copié',
-      telegramLabel: 'Canal et Contact Telegram',
-      telegramCta: 'Écrire sur Telegram',
       expectTitle: 'Les prochaines étapes',
       expectItems: [
         'Analyse initiale de votre objectif de visa ou de relocalisation',
@@ -1228,7 +1216,7 @@ export const LOCALE_EXTRA: Record<'tr' | 'it' | 'fr', SiteContent> = {
         emailError: 'Veuillez saisir une adresse email valide.',
         successTitle: 'Demande de consultation reçue',
         successBody:
-          'Merci. Votre demande a bien été enregistrée et nous vous répondrons rapidement par email ou téléphone. Vous pouvez aussi nous joindre sur Telegram ou à info@imgbr.co.uk.',
+          'Merci. Votre demande a bien été enregistrée et nous vous répondrons rapidement par email ou téléphone. Vous pouvez aussi nous joindre à info@imgbr.co.uk.',
         sendAnother: 'Envoyer une autre demande',
       },
     },

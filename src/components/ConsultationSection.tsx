@@ -5,7 +5,6 @@ import { CountryDialCode } from '../data/countries';
 import { Language, SiteContent, SUPPORTED_LANGUAGES } from '../data/content';
 import { FadeUp } from './MotionPrimitives';
 import { PhoneInput } from './PhoneInput';
-import { TelegramIcon } from './TelegramIcon';
 
 interface ConsultationSectionProps {
   language: Language;
@@ -104,25 +103,6 @@ export const ConsultationSection: React.FC<ConsultationSectionProps> = ({ langua
                           : content.consultationSection.copyEmail}
                       </span>
                     </button>
-                  </div>
-                </div>
-
-                <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                    {content.consultationSection.telegramLabel}
-                  </div>
-                  <div className="mt-2">
-                    <a
-                      href={content.brand.telegramUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/18 bg-white/8 text-[13.5px] font-medium text-white hover:bg-white/15 transition-colors"
-                    >
-                      <TelegramIcon className="w-4 h-4 text-[#229ED9]" />
-                      <span>
-                        {content.consultationSection.telegramCta} ({content.brand.telegramHandle})
-                      </span>
-                    </a>
                   </div>
                 </div>
 
