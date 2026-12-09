@@ -13,13 +13,14 @@ type ActiveTab = 'visas' | 'immigration' | 'relocation';
 
 export const ServicesExplorer: React.FC<ServicesExplorerProps> = ({ content, onSelectService }) => {
   const [activeTab, setActiveTab] = useState<ActiveTab>('visas');
-  const [visaCategory, setVisaCategory] = useState<VisaCategory>('all');
+  const [visaCategory, setVisaCategory] = useState<VisaCategory>('work');
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredVisas = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return content.services.visas.filter((visa) => {
-      const matchesCategory = visaCategory === 'all' || visa.category === visaCategory;
+      // a search looks across every category, otherwise only the selected one
+      const matchesCategory = !!q || visa.category === visaCategory;
       const matchesQuery =
         !q || visa.title.toLowerCase().includes(q) || visa.summary.toLowerCase().includes(q);
       return matchesCategory && matchesQuery;
@@ -169,7 +170,7 @@ export const ServicesExplorer: React.FC<ServicesExplorerProps> = ({ content, onS
                         <button
                           key={cat}
                           type="button"
-                          onClick={() => setVisaCategory(active ? 'all' : cat)}
+                          onClick={() => setVisaCategory(cat)}
                           aria-pressed={active}
                           className={`relative px-3.5 py-1.5 rounded-full text-[12.5px] font-medium border transition-colors cursor-pointer ${
                             active
@@ -212,10 +213,7 @@ export const ServicesExplorer: React.FC<ServicesExplorerProps> = ({ content, onS
                     </p>
                     <button
                       type="button"
-                      onClick={() => {
-                        setVisaCategory('all');
-                        setSearchQuery('');
-                      }}
+                      onClick={() => setSearchQuery('')}
                       className="mt-4 px-5 py-2 rounded-full text-[13px] font-semibold border border-slate-300 dark:border-white/15 bg-white dark:bg-[#0B1222] text-[#0A1329] dark:text-white hover:border-[#2B46B0] dark:hover:border-[#6D8BFF] transition-colors cursor-pointer"
                     >
                       {content.services.resetSearch}
