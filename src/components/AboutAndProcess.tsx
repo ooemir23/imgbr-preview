@@ -96,11 +96,11 @@ export const AboutAndProcess: React.FC<AboutAndProcessProps> = ({ content }) => 
                 ))}
               </div>
 
-              <div className="mt-5 pt-5 border-t border-slate-200/80 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-2.5">
+              <div className="mt-5 pt-5 border-t border-slate-200/80 dark:border-white/10 flex flex-col sm:flex-row sm:flex-wrap sm:justify-center gap-x-8 gap-y-2.5">
                 {content.about.highlights.map((item) => (
                   <span
                     key={item}
-                    className="inline-flex items-start gap-2 text-[14px] leading-[1.35] font-medium text-[#0A1329] dark:text-slate-200"
+                    className="inline-flex items-start gap-2 text-[14px] leading-[1.35] font-medium text-[#0A1329] dark:text-slate-200 sm:whitespace-nowrap"
                   >
                     <CheckCircle2 className="w-4 h-4 mt-px shrink-0 text-[#2B46B0] dark:text-[#7A95FF]" />
                     <span>{item}</span>
