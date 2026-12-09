@@ -141,6 +141,10 @@ export const Footer: React.FC<FooterProps> = ({
               </button>
             </div>
           </div>
+
+          <p className="mt-4 pt-4 border-t border-white/10 text-center text-[11.5px] text-slate-500">
+            Designed &amp; Developed by Albus Digitech UK Ltd.
+          </p>
         </div>
       </footer>
 
