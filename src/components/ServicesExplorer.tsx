@@ -32,7 +32,7 @@ export const ServicesExplorer: React.FC<ServicesExplorerProps> = ({ content, onS
     { key: 'relocation', label: content.services.tabs.relocation },
   ];
 
-  const categoryKeys: VisaCategory[] = ['all', 'work', 'family', 'study', 'visit'];
+  const categoryKeys: VisaCategory[] = ['work', 'family', 'study', 'visit'];
 
   const renderPillarGrid = (intro: string, pillars: PracticePillar[]) => (
     <motion.div
@@ -169,7 +169,7 @@ export const ServicesExplorer: React.FC<ServicesExplorerProps> = ({ content, onS
                         <button
                           key={cat}
                           type="button"
-                          onClick={() => setVisaCategory(cat)}
+                          onClick={() => setVisaCategory(active ? 'all' : cat)}
                           aria-pressed={active}
                           className={`relative px-3.5 py-1.5 rounded-full text-[12.5px] font-medium border transition-colors cursor-pointer ${
                             active
