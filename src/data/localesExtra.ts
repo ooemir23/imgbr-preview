@@ -330,6 +330,7 @@ export const LOCALE_EXTRA: Record<'tr' | 'it' | 'fr', SiteContent> = {
         submitButton: 'Danışmanlık Talep Et',
         requiredError: 'Lütfen adınızı, e-posta adresinizi ve telefon numaranızı doldurun.',
         emailError: 'Lütfen geçerli bir e-posta adresi girin.',
+        sendError: 'Talebiniz gönderilemedi. Lütfen tekrar deneyin veya info@imgbr.co.uk adresine e-posta gönderin.',
         successTitle: 'Danışmanlık talebiniz alındı',
         successBody:
           'Teşekkürler. Talebinizi kaydettik; en kısa sürede e-posta veya telefon ile dönüş yapacağız. Acil mesajlar için info@imgbr.co.uk üzerinden de ulaşabilirsiniz.',
@@ -772,6 +773,7 @@ export const LOCALE_EXTRA: Record<'tr' | 'it' | 'fr', SiteContent> = {
         submitButton: 'Richiedi Consulenza',
         requiredError: 'Inserisci nome, indirizzo email e numero di telefono.',
         emailError: 'Inserisci un indirizzo email valido.',
+        sendError: 'Impossibile inviare la richiesta. Riprova o scrivici a info@imgbr.co.uk.',
         successTitle: 'Richiesta di consulenza ricevuta',
         successBody:
           'Grazie. Abbiamo registrato la tua richiesta e ti contatteremo a breve via email o telefono. Per urgenze puoi scriverci a info@imgbr.co.uk.',
@@ -1214,6 +1216,7 @@ export const LOCALE_EXTRA: Record<'tr' | 'it' | 'fr', SiteContent> = {
         submitButton: 'Demander une Consultation',
         requiredError: 'Veuillez renseigner votre nom, votre email et votre numéro de téléphone.',
         emailError: 'Veuillez saisir une adresse email valide.',
+        sendError: 'Impossible d’envoyer votre demande. Veuillez réessayer ou nous écrire à info@imgbr.co.uk.',
         successTitle: 'Demande de consultation reçue',
         successBody:
           'Merci. Votre demande a bien été enregistrée et nous vous répondrons rapidement par email ou téléphone. Vous pouvez aussi nous joindre à info@imgbr.co.uk.',

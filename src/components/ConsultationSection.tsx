@@ -5,6 +5,7 @@ import { CountryDialCode } from '../data/countries';
 import { Language, SiteContent, SUPPORTED_LANGUAGES } from '../data/content';
 import { FadeUp } from './MotionPrimitives';
 import { PhoneInput } from './PhoneInput';
+import { submitLead } from '../data/submitLead';
 
 interface ConsultationSectionProps {
   language: Language;
@@ -24,6 +25,7 @@ export const ConsultationSection: React.FC<ConsultationSectionProps> = ({ langua
   const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -46,8 +48,9 @@ export const ConsultationSection: React.FC<ConsultationSectionProps> = ({ langua
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
     if (!name.trim() || !email.trim() || !phone.trim()) {
       setError(content.consultationSection.form.requiredError);
       return;
@@ -57,7 +60,11 @@ export const ConsultationSection: React.FC<ConsultationSectionProps> = ({ langua
       return;
     }
     setError('');
-    setSubmitted(true);
+    setSending(true);
+    const ok = await submitLead({ name, email, phone, countryIso, service: interest, notes, source: 'Contact section' });
+    setSending(false);
+    if (ok) setSubmitted(true);
+    else setError(content.consultationSection.form.sendError);
   };
 
   return (
@@ -266,7 +273,9 @@ export const ConsultationSection: React.FC<ConsultationSectionProps> = ({ langua
                         whileHover={{ scale: 1.01 }}
                         whileTap={{ scale: 0.98 }}
                         type="submit"
-                        className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#2B46B0] dark:bg-[#3B5BDB] text-white text-[14px] font-semibold hover:bg-[#1E358F] dark:hover:bg-[#4C6EF5] shadow-sm shadow-[#2B46B0]/25 transition-colors cursor-pointer group"
+                        disabled={sending}
+                        aria-busy={sending}
+                        className="disabled:opacity-60 disabled:cursor-wait inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#2B46B0] dark:bg-[#3B5BDB] text-white text-[14px] font-semibold hover:bg-[#1E358F] dark:hover:bg-[#4C6EF5] shadow-sm shadow-[#2B46B0]/25 transition-colors cursor-pointer group"
                       >
                         <span>{content.consultationSection.form.submitButton}</span>
                         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

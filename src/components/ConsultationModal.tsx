@@ -5,6 +5,7 @@ import { CountryDialCode } from '../data/countries';
 import { Language, SiteContent, SUPPORTED_LANGUAGES } from '../data/content';
 import { EASE_OUT_EXPO } from './MotionPrimitives';
 import { PhoneInput } from './PhoneInput';
+import { submitLead } from '../data/submitLead';
 
 interface ConsultationModalProps {
   open: boolean;
@@ -34,6 +35,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   const [service, setService] = useState(initialService);
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
 
   useEffect(() => {
     if (open) {
@@ -64,8 +66,9 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
     ...content.services.relocationPillars.map((p) => p.title),
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
     if (!name.trim() || !email.trim() || !phone.trim()) {
       setError(content.consultationSection.form.requiredError);
       return;
@@ -75,7 +78,11 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
       return;
     }
     setError('');
-    setSubmitted(true);
+    setSending(true);
+    const ok = await submitLead({ name, email, phone, countryIso, service, source: 'Consultation popup' });
+    setSending(false);
+    if (ok) setSubmitted(true);
+    else setError(content.consultationSection.form.sendError);
   };
 
   return (
@@ -245,7 +252,9 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 <motion.button
                   whileTap={{ scale: 0.98 }}
                   type="submit"
-                  className="w-full py-3 rounded-full bg-[#2B46B0] dark:bg-[#3B5BDB] text-white text-[14px] font-semibold hover:bg-[#1E358F] dark:hover:bg-[#4C6EF5] shadow-sm shadow-[#2B46B0]/20 transition-colors cursor-pointer"
+                  disabled={sending}
+                  aria-busy={sending}
+                  className="disabled:opacity-60 disabled:cursor-wait w-full py-3 rounded-full bg-[#2B46B0] dark:bg-[#3B5BDB] text-white text-[14px] font-semibold hover:bg-[#1E358F] dark:hover:bg-[#4C6EF5] shadow-sm shadow-[#2B46B0]/20 transition-colors cursor-pointer"
                 >
                   {content.consultationModal.submitButton}
                 </motion.button>

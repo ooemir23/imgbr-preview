@@ -147,6 +147,7 @@ export interface SiteContent {
       submitButton: string;
       requiredError: string;
       emailError: string;
+      sendError: string;
       successTitle: string;
       successBody: string;
       sendAnother: string;
@@ -545,6 +546,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         submitButton: 'Request Consultation',
         requiredError: 'Please complete your name, email address, and phone number.',
         emailError: 'Please enter a valid email address.',
+        sendError: 'Sorry, your request could not be sent. Please try again or email us at info@imgbr.co.uk.',
         successTitle: 'Consultation request received',
         successBody:
           'Thank you. We have recorded your enquiry and will respond via email or phone shortly. For immediate messaging, you may also reach us at info@imgbr.co.uk.',
@@ -979,6 +981,7 @@ export const SITE_CONTENT: Record<Language, SiteContent> = {
         submitButton: 'Оставить заявку',
         requiredError: 'Пожалуйста, укажите имя, почту и номер телефона.',
         emailError: 'Пожалуйста, введите корректный адрес электронной почты.',
+        sendError: 'Не удалось отправить заявку. Попробуйте ещё раз или напишите нам на info@imgbr.co.uk.',
         successTitle: 'Заявка отправлена',
         successBody:
           'Спасибо! Мы получили ваш запрос и свяжемся с вами в ближайшее время. Также вы можете написать нам на info@imgbr.co.uk.',
